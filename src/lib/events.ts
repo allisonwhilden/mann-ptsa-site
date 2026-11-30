@@ -39,12 +39,22 @@ const clean = (s: unknown) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/**
+ * node-ical builds all-day (VALUE=DATE) values as LOCAL midnight of the build
+ * machine. Re-anchor them to UTC midnight of that same calendar date so they
+ * render identically whatever timezone the build runs in (CI is UTC; a
+ * volunteer previewing locally may not be).
+ */
+const calendarDate = (d: Date) => new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+
 function describe(e: ical.VEvent): Omit<PtsaEvent, 'title'> & { sortKey: number; endKey: number } {
   const allDay = e.datetype === 'date';
   const tz = allDay ? 'UTC' : TZ;
-  const start = e.start;
-  // ICS all-day DTEND is exclusive: a Dec 1–3 event ends "Dec 4".
-  const end = e.end ? new Date(e.end.getTime() - (allDay ? 86_400_000 : 0)) : start;
+  const start = allDay ? calendarDate(e.start) : e.start;
+  // ICS all-day DTEND is exclusive (a Dec 1–3 event ends "Dec 4"); clamp so
+  // an event whose DTEND equals DTSTART never ends before it starts.
+  const rawEnd = e.end ? (allDay ? new Date(calendarDate(e.end).getTime() - 86_400_000) : e.end) : start;
+  const end = rawEnd < start ? start : rawEnd;
   const s = parts(start, tz);
   const en = parts(end, tz);
   const multiDay = ymd(start, tz) !== ymd(end, tz);
