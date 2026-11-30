@@ -5,15 +5,20 @@ import tailwindcss from '@tailwindcss/vite';
 // Staging (github.io project page) serves under /mann-ptsa-site/, so the
 // deploy workflow sets ASTRO_SITE/ASTRO_BASE. Once mannptsa.org is attached,
 // remove those env vars from the workflow and the defaults below take over.
+const base = (process.env.ASTRO_BASE ?? '/').replace(/\/$/, '');
+
+/** Prefix redirect destinations with the deploy base (staging serves under /mann-ptsa-site). */
+const withBase = (map) => Object.fromEntries(Object.entries(map).map(([from, to]) => [from, `${base}${to}`]));
+
 export default defineConfig({
   site: process.env.ASTRO_SITE ?? 'https://mannptsa.org',
-  base: process.env.ASTRO_BASE ?? '/',
+  base: base || '/',
   vite: {
     plugins: [tailwindcss()],
   },
   // Old OurSchoolPages URLs (from the July 2026 crawl — see archive/) → new homes.
-  // Program/StudentLife pages point home until /programs/ ships; repoint them then.
-  redirects: {
+  // Every destination is verified by scripts/check-dist.mjs on each build.
+  redirects: withBase({
     '/Home': '/',
     '/Page/PTSA/Mission': '/about/',
     '/Page/PTSA/BoardMembers': '/about/',
@@ -35,7 +40,7 @@ export default defineConfig({
     '/Page/Fundraising/fredmeyercommunityrewards': '/give/',
     '/Page/Volunteers/Volunteer': '/volunteer/',
     '/Page/Volunteers/SignUps': '/volunteer/',
-    '/Packet/signup': '/volunteer/',
+    '/Packet/signup': '/join/',
     '/Event': '/events/',
     '/Event/ViewElsewhere': '/events/',
     '/Page/Fundraising/Events': '/events/',
@@ -64,5 +69,5 @@ export default defineConfig({
     '/Page/StudentLife/hospitality': '/programs/school-life/',
     '/Page/StudentLife/stafffavorites': '/programs/school-life/',
     '/Page/StudentLife/lostandfound': '/programs/school-life/',
-  },
+  }),
 });

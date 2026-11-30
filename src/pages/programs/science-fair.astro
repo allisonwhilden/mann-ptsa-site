@@ -2,46 +2,69 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
+import { links, emails } from '../../config/links';
 
-const schedule = [
-  ['4:30 pm', 'Volunteers set up'],
-  ['5:00 pm', 'Food truck arrives'],
-  ['5:30 pm', 'Project check-in'],
-  ['6:15 pm', 'K–1 present'],
-  ['6:30 pm', 'Grades 2–3 present'],
-  ['7:00 pm', 'Grades 4–5 present'],
-  ['7:45 pm', 'Awards 🏅'],
+const expect = [
+  'Students set up at a table and present, staggered by grade through the evening',
+  'Projects can be an informational display or a full experiment using the scientific method',
+  'Volunteer reviewers visit each project and ask students about their work',
+  'A food truck on site, and awards at the end of the night',
+];
+const rules = [
+  'Registration usually closes about a week before the fair',
+  'Projects go on a self-standing tri-fold board with the title, student name, and class',
+  'No experiments are performed at school — bring photos of the work you did at home',
+  'No animals, hazardous chemicals, or heat sources',
+  'Not a drop-off event — caregivers supervise their students for the evening',
 ];
 ---
 
-<Base title="Science Fair" description="The Horace Mann Science Fair: every student can present a project, solo or with a partner, one big February evening.">
-  <PageHero kicker="Programs · Science Fair" title="Hypotheses, glitter, triumph." dotgrid>
+<Base title="Science Fair" description="The Horace Mann Science Fair: every student can present a project, solo or with a partner — usually in February. This year we're exploring a new mentor-supported format.">
+  <PageHero kicker="Programs · Science Fair" title="Every kid a scientist for a night." dotgrid>
     <p>
-      One February evening, the school fills with experiments. <b>Every student</b> is invited to
-      present a project — solo or with a partner. Not sure about your project yet? Register
-      anyway; you can update details later.
+      Usually held in <b>February</b>: students present a science project to volunteer reviewers
+      and to each other. Every grade takes part, solo or with a partner, and projects range from a
+      simple demonstration to a full experiment.
     </p>
   </PageHero>
 
   <section class="mx-auto max-w-[860px] px-6 py-12">
-    <div class="mb-8 flex flex-wrap gap-4">
-      <Button href="#[VERIFY-sciencefair-registration-url]">Register a project</Button>
-      <Button href="#[VERIFY-signup-url]" variant="white">Volunteer at the fair</Button>
+    <div class="relative mb-8 rounded-(--radius-card) border-[3px] border-ink bg-peach p-7 shadow-sticker">
+      <span class="tape" aria-hidden="true"></span>
+      <h2 class="mb-2 font-display text-2xl font-extrabold">A new kind of science fair? 🔬</h2>
+      <p class="mb-4 text-[15.5px] text-body-soft">
+        This year we're exploring a multi-week, mentor-supported format where students develop
+        questions, run experiments, and present their discoveries — less tri-fold, more thinking
+        like a scientist. Students, parent advisors, and science mentors are all welcome. The date
+        and registration will be announced in the Horace MANNager and here.
+      </p>
+      <Button href={links.scienceFairInterest}>Fill out the interest form</Button>
     </div>
-    <p class="mb-8 text-[15.5px] text-body-soft">
-      Next fair: <b>[VERIFY 2027 date]</b> (typically late February, 6–8 pm; registration closes
-      about a week before). Reviewers visit every project — make an “ask me these questions”
-      sheet for your board and enjoy the spotlight.
-    </p>
 
-    <h2 class="mb-5 font-display text-3xl font-extrabold">How the evening runs</h2>
-    <div class="overflow-hidden rounded-(--radius-card) border-[3px] border-ink bg-white shadow-sticker">
-      {schedule.map(([t, what], i) => (
-        <div class:list={['flex gap-6 px-6 py-3.5', i !== 0 && 'border-t-2 border-ink/10']}>
-          <span class="w-20 shrink-0 font-display font-extrabold text-brand-dark">{t}</span>
-          <span class="text-[15.5px] text-body-soft">{what}</span>
-        </div>
-      ))}
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
+        <h2 class="mb-3 font-display text-xl font-bold">What to expect</h2>
+        <ul class="space-y-2 text-[15px] text-body-soft">
+          {expect.map((x) => <li class="flex gap-2"><span class="font-extrabold text-brand-dark" aria-hidden="true">★</span><span>{x}</span></li>)}
+        </ul>
+      </div>
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
+        <h2 class="mb-3 font-display text-xl font-bold">Good to know</h2>
+        <ul class="space-y-2 text-[15px] text-body-soft">
+          {rules.map((x) => <li class="flex gap-2"><span class="font-extrabold text-brand-dark" aria-hidden="true">★</span><span>{x}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[860px] px-6 pb-16">
+    <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
+      <h2 class="mb-2 font-display text-2xl font-extrabold">Help make it happen</h2>
+      <p class="mb-4 text-[15.5px] text-body-soft">
+        The Science Fair needs <b>co-chairs</b> this year, plus volunteers to set up and review
+        projects on the night. No science background needed to review — students do the explaining.
+      </p>
+      <Button href={`mailto:${emails.scienceFair}`} variant="white">{emails.scienceFair}</Button>
     </div>
   </section>
 </Base>

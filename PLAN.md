@@ -6,6 +6,24 @@
 
 ---
 
+## Status — November 2026: shadow phase
+
+The back-to-school launch date passed with Track B (domain, Givebacks, board sign-off) still
+open. The build is done, so the site now runs as a **shadow site**: production quality, fully
+working, unlisted, kept current on the side, so it can be shown to the board as exactly what
+families would get.
+
+- **Decoupled launch.** Every action links to the existing OurSchoolPages flow (join, donate,
+  directory, sign-ups, contact, calendar) on the `horacemannptsa.ourschoolpages.com` alias.
+  Launch therefore needs only DNS control + board approval; the Givebacks/Zeffy/directory
+  decisions below become *later, independent* swaps (one URL each in `src/config/links.ts`).
+- **Kept true automatically.** Dated content hides itself; events sync 4×/day; a weekly
+  read-only monitor opens a `shadow-drift` issue when the official site changes; CI blocks any
+  deploy containing placeholders or broken links. See RUNBOOK.md.
+- **Never writes to OurSchoolPages.** All automation is anonymous read-only GETs.
+
+---
+
 ## 1. Why past attempts failed → what's structurally different this time
 
 | Past failure | Countermeasure (structural, not aspirational) |

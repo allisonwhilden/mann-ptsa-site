@@ -1,32 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import { links, emails } from '../../config/links';
 
 const items = [
   {
     emoji: '📖',
     title: 'Yearbook',
-    body: 'Order at shop.yearbookmarket.com [VERIFY 2026–27 link]. Families upload classroom and event photos all year — the yearbook team sorts them by classroom/event folders. Questions or want to help: yearbook@mannptsa.org.',
+    body: 'The yearbook captures classroom moments, spirit days, clubs, assemblies, and events — with every student in it, built by a small volunteer committee from photos families share. Ordering and photo-upload folders open later in the year and will be announced in the Horace MANNager. Start taking photos now!',
+    cta: ['Email the yearbook team', `mailto:${emails.yearbook}`],
   },
   {
     emoji: '👕',
     title: 'Spirit wear',
-    body: 'Colts gear sales run as seasonal campaigns (typically fall, delivered around Thanksgiving). Between campaigns the shop is closed — the newsletter announces each sale.',
+    body: 'Colts gear is sold in seasonal campaigns. Sales are closed right now — the next one will be announced in the newsletter.',
   },
   {
     emoji: '🎂',
     title: 'Birthday Book Club',
-    body: 'Donate a book to the school library in your child’s name for their birthday — their name goes in the bookplate and they get first checkout. A small gift that outlasts cupcakes. [VERIFY current price + signup]',
+    body: 'Celebrate your child’s birthday by donating a book to the school library in their name. Sign in with your PTSA account to sign up.',
+    cta: ['Sign up', links.birthdayBookClub],
   },
   {
     emoji: '💐',
     title: 'Staff appreciation (Hospitality)',
-    body: 'Monthly staff-appreciation events plus the big Staff Appreciation Week each May — gratitude walls, community dessert spreads, and the beloved Staff Favorite Things list families can browse for teacher gifts.',
+    body: 'Monthly staff-appreciation events and the big Staff Appreciation Week every May — gratitude walls, community dessert spreads, and the Staff Favorite Things list families can browse for teacher gifts.',
   },
 ];
 ---
 
-<Base title="School life" description="Yearbook, spirit wear, Birthday Book Club, and staff appreciation — the Horace Mann PTSA programs that make school feel like home.">
+<Base title="School life" description="Yearbook, spirit wear, Birthday Book Club, and staff appreciation — the Horace Mann PTSA traditions that make school feel like home.">
   <PageHero kicker="Programs · School life" title="The little things that make it Mann." dotgrid>
     <p>
       Not every program is a class or a contest — these are the traditions that make the school
@@ -39,7 +43,8 @@ const items = [
       {items.map((x) => (
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
           <h2 class="mb-2 font-display text-2xl font-extrabold"><span aria-hidden="true">{x.emoji}</span> {x.title}</h2>
-          <p class="text-[15.5px] text-body-soft">{x.body}</p>
+          <p class:list={['text-[15.5px] text-body-soft', x.cta && 'mb-4']}>{x.body}</p>
+          {x.cta && <Button href={x.cta[1]} variant="white">{x.cta[0]}</Button>}
         </div>
       ))}
     </div>

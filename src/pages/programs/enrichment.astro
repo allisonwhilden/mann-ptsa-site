@@ -2,35 +2,47 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
+import { links, emails } from '../../config/links';
+import { enrichmentSessions, today } from '../../data/school-year';
 
-const sessions = [
-  ['Fall 2026', 'Enrollment Sep 6 (6 pm) – Sep 28 · classes Sep 28 – Dec 11 (9–10 weeks)'],
-  ['Winter 2027', 'Enrollment opens Dec 14 – Jan 5 · classes run winter term [VERIFY exact dates]'],
-  ['Spring 2027', 'Enrollment announced in the newsletter [VERIFY dates]'],
-];
+const status = (s: (typeof enrichmentSessions)[number]) =>
+  today >= s.enrollOpen && today <= s.enrollClose ? 'Enrolling now'
+  : today < s.enrollOpen ? 'Upcoming'
+  : today < s.classesStart ? 'Enrollment closed'
+  : today <= s.classesEnd ? 'In session'
+  : 'Finished';
 ---
 
-<Base title="Enrichment & music" description="After-school enrichment at Horace Mann: sports, arts, and STEM classes in three sessions, plus yearlong choir, band, and orchestra.">
+<Base title="Enrichment & music" description="After-school enrichment at Horace Mann: sports, arts, and STEM classes in three sessions a year, plus yearlong choir, band, and orchestra — with financial aid available.">
   <PageHero kicker="Programs · Enrichment" title="After school, but the fun kind." dotgrid>
     <p>
       Sports, arts, music, and STEM classes right on campus after the bell — three sessions a
-      year, taught by vetted providers, organized entirely by PTSA volunteers.
-      <b>PTSA members get early registration access</b> — classes fill fast.
+      year, organized by PTSA volunteers. Registration is online through Homeroom.
     </p>
   </PageHero>
 
   <section class="mx-auto max-w-[860px] px-6 py-12">
     <h2 class="mb-5 font-display text-3xl font-extrabold">Session schedule</h2>
     <div class="overflow-hidden rounded-(--radius-card) border-[3px] border-ink bg-white shadow-sticker">
-      {sessions.map(([when, what], i) => (
-        <div class:list={['flex flex-wrap gap-x-6 gap-y-1 px-6 py-4', i !== 0 && 'border-t-2 border-ink/10']}>
-          <span class="w-28 shrink-0 font-display font-extrabold text-brand-dark">{when}</span>
-          <span class="text-[15.5px] text-body-soft">{what}</span>
-        </div>
-      ))}
+      {enrichmentSessions.map((s, i) => {
+        const st = status(s);
+        return (
+          <div class:list={['px-6 py-4', i !== 0 && 'border-t-2 border-ink/10', st === 'Finished' && 'opacity-55']}>
+            <div class="mb-1 flex flex-wrap items-center gap-3">
+              <span class="font-display text-lg font-extrabold">{s.name}</span>
+              <span class:list={[
+                'rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-extrabold',
+                st === 'Enrolling now' ? 'bg-brand-dark text-white' : 'bg-peach',
+              ]}>{st}</span>
+            </div>
+            <p class="text-[15px] text-body-soft"><b>Enrollment:</b> {s.enroll} · <b>Classes:</b> {s.classes}</p>
+          </div>
+        );
+      })}
     </div>
-    <div class="mt-6">
-      <Button href="#[VERIFY-enrichment-registration-url]">Browse & register for classes</Button>
+    <div class="mt-6 flex flex-wrap gap-4">
+      <Button href={links.enrichmentRegistration}>Browse & register for classes</Button>
+      <Button href={`mailto:${emails.enrichment}`} variant="white">{emails.enrichment}</Button>
     </div>
   </section>
 
@@ -39,21 +51,36 @@ const sessions = [
     <div class="space-y-5 rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
       <p class="text-[15.5px] text-body-soft">
         Unlike other enrichment classes, music runs the <b>full school year</b>. Enrollment opens
-        with fall enrichment; <b>choir stays open all year</b> — join any time. Band & Orchestra
-        Information Night is in late September [VERIFY 2026 date] in the gym: students try
-        instruments, get measured, and families can arrange rentals on the spot.
+        with fall enrichment, and <b>choir stays open all year</b> — students can join any time.
       </p>
       <p class="text-[15.5px] text-body-soft">
-        <b>Instruments:</b> families provide their own instrument, stand, and book. Music &amp;
-        Arts in Redmond (16611 Redmond Way, 425-881-8777) offers a Horace Mann rental deal —
-        mention the school ($5 first month, then ~$28/month [VERIFY current pricing]).
+        <b>Instruments:</b> families provide their own instrument, stand, and beginner book. Music
+        &amp; Arts in Redmond (16611 Redmond Way, 425-881-8777) offers affordable rentals for Mann
+        students — mention Horace Mann Elementary.
       </p>
       <div class="rounded-xl border-2 border-ink bg-peach p-4 text-[15px] text-body-soft">
-        💛 <b>Cost should never keep a kid out of music.</b> If renting is hard for your family
-        right now, email <a href="mailto:enrichment@mannptsa.org" class="font-bold text-brand-dark">enrichment@mannptsa.org</a>
-        (confidential) — volunteers will help find a free loaner instrument. The same goes for any
-        enrichment class: financial aid is quietly available.
+        💛 <b>Instrument cost is a barrier?</b> PTSA volunteers will help find a free instrument
+        your student can borrow — email
+        <a href={`mailto:${emails.enrichment}`} class="font-bold text-brand-dark">{emails.enrichment}</a>.
       </div>
+      <Button href={links.musicRegistration} variant="white">Music class options</Button>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[860px] px-6 pb-16">
+    <h2 class="mb-5 font-display text-3xl font-extrabold">Financial support</h2>
+    <div class="space-y-4 rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
+      <p class="text-[15.5px] text-body-soft">
+        Financial aid is available for any family that needs it. Contact the school counselor,
+        <b>Ms. Douglas</b> (<a href={`mailto:${links.counselorEmail}`} class="font-bold text-brand-dark">{links.counselorEmail}</a>),
+        who will give you a <b>code for $100 off tuition</b> to enter at checkout — one code per
+        child per year. Other support may be available depending on your circumstances.
+      </p>
+      <p class="text-[15.5px] text-body-soft">
+        <b>Parent chaperones:</b> the child of a parent chaperone is enrolled in the class for
+        free, and families with financial need are prioritized when chaperones are selected.
+      </p>
+      <Button href={links.enrichmentChaperoneApp} variant="white">Apply to be a chaperone</Button>
     </div>
   </section>
 </Base>

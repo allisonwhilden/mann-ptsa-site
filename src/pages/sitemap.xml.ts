@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 const pages = [
-  '', 'start-here/', 'join/', 'give/', 'events/', 'volunteer/', 'directory/', 'about/',
+  '', 'start-here/', 'join/', 'give/', 'events/', 'volunteer/', 'directory/', 'about/', 'privacy/',
   'programs/', 'programs/enrichment/', 'programs/arts/', 'programs/math/', 'programs/science-fair/', 'programs/school-life/',
 ];
 

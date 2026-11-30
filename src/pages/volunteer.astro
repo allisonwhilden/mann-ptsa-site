@@ -3,61 +3,64 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
 import Band from '../components/Band.astro';
+import { links, emails } from '../config/links';
+import { schoolYear, openSeats } from '../data/school-year';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/**
- * Open signups: a simple dated list a board member can edit in one place.
- * Entries auto-hide after their `until` date (design-for-decay).
- */
-const signups: { until: string; title: string; when: string; href: string; spots?: string }[] = [
-  { until: '2026-09-16', title: 'Back-to-School Night — PTSA table', when: 'Tue Sep 15 · 5:30–7:30 pm', href: '#[VERIFY-signup-url]', spots: 'shifts of 30 min' },
-  { until: '2026-09-26', title: 'Movie Night — setup & popcorn crew', when: 'Fri Sep 25 · 4:00–9:00 pm', href: '#[VERIFY-signup-url]' },
-];
-const today = new Date().toISOString().slice(0, 10);
-const open = signups.filter((s) => s.until >= today);
-
 const roles = [
-  ['Event helper', '1–3 hours, day-of. Popcorn Popper, Reading Helper, setup crew, face-paint bravery.', 'Zero meetings'],
-  ['Classroom volunteer', 'Art Docent, Classroom Lead, or Class Photographer for one classroom.', '~2 hrs/month'],
-  ['Event chair', 'Own one event with your VP backing you. Open right now: Movie Night & Silent Auction, Science Fair, Art Night, School Dance, 5th Grade Promotion, Family Fun Night.', '2–6 hrs/month'],
-  ['Board member', 'Several 2026–27 offices are OPEN — Events, Fundraising, Advocacy, and co-seats in Communications and Volunteers. Every role can be co-led.', 'varies'],
+  ['Event helper', 'An hour or two, day-of: Popcorn Popper, setup crew, Reading Helper, Class Photographer.', 'One-time'],
+  ['Classroom volunteer', 'Art Docent, Art Helper, or Classroom Lead for one classroom — training provided.', 'Monthly-ish'],
+  ['Event or program chair', 'Lead one thing with a VP who knows how it runs. No experience needed.', 'Seasonal'],
+  ['Board member', openSeats > 0 ? `${openSeats} board ${openSeats === 1 ? 'seat is' : 'seats are'} open this year. Every office can be co-led.` : 'Every office can be co-led, and outgoing officers train you in.', 'All year'],
+];
+
+// Live "Chair Positions Open" list
+const openChairs = [
+  'Back to School Event (Colt Corral)', 'Movie Night & Silent Auction', 'Book Fair', 'Science Fair',
+  'Spelling Bee', 'School Dance', 'Art Night', 'Colt Family Fun Night', '5th Grade Promotion',
+  'Spirit Wear', 'Fundraising', 'Membership', 'Hospitality', 'Classroom Leads', 'Awards Committee',
 ];
 ---
 
-<Base title="Volunteer" description="Volunteer at Horace Mann — from a 30-minute popcorn shift to leading a program. No membership required, every bit counts.">
+<Base title="Volunteer" description="Volunteer at Horace Mann — from a one-hour popcorn shift to leading an event. No membership required, no experience needed.">
   <PageHero kicker="Volunteering" title="Got an hour? We've got a job." dotgrid>
     <p>
-      Volunteering is <b>separate from membership</b> — you don't need to join to help, and joining
-      doesn't obligate you to help. Most volunteering is a one-time shift. Start tiny; stay if it's fun.
+      Our school runs on volunteers — from extra reading help to class parties to art lessons.
+      Volunteering is <b>separate from membership</b>: you don't need to join to help, and
+      joining doesn't sign you up. Start tiny; stay if it's fun.
     </p>
   </PageHero>
 
   <section class="mx-auto max-w-[1060px] px-6 py-12">
-    <h2 class="mb-6 font-display text-3xl font-extrabold">Open signups right now</h2>
-    {open.length > 0 ? (
-      <div class="space-y-4">
-        {open.map((s) => (
-          <div class="flex flex-wrap items-center justify-between gap-4 rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
-            <div>
-              <h3 class="font-display text-lg font-bold">{s.title}</h3>
-              <p class="text-sm text-body-soft">{s.when}{s.spots && ` · ${s.spots}`}</p>
-            </div>
-            <Button href={s.href}>Sign up</Button>
-          </div>
-        ))}
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
+        <span class="mb-2 inline-block rounded-full border-2 border-ink bg-peach px-3 py-0.5 text-xs font-extrabold">Step 1 · once every two years</span>
+        <h2 class="mb-2 font-display text-xl font-bold">Complete the LWSD volunteer application</h2>
+        <p class="mb-4 text-[15px] text-body-soft">
+          Everyone who helps at school needs a current district registration — it takes about ten
+          minutes and renews every two years. Middle and high schoolers can volunteer too, with the
+          student application (great for service hours).
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={links.lwsdVolunteerApp}>Apply with LWSD</Button>
+          <Button href={links.lwsdStudentVolunteerApp} variant="white">Student application (PDF)</Button>
+        </div>
       </div>
-    ) : (
-      <div class="max-w-md rounded-(--radius-card) border-[3px] border-dashed border-ink/40 bg-white p-6">
-        <h3 class="mb-1 font-display text-lg font-bold">Nothing open this week 🐴</h3>
-        <p class="text-sm text-body-soft">New signups land here before every event — the newsletter announces them first.</p>
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
+        <span class="mb-2 inline-block rounded-full border-2 border-ink bg-peach px-3 py-0.5 text-xs font-extrabold">Step 2 · whenever you're free</span>
+        <h2 class="mb-2 font-display text-xl font-bold">Grab a shift</h2>
+        <p class="mb-4 text-[15px] text-body-soft">
+          Sign-up sheets are posted as each event gets close. Art Docent and Classroom Lead
+          sign-ups go up once class lists are set. Not sure where you'd fit? Email us and we'll
+          match you to something that suits your schedule.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={links.volunteerSignups}>See open sign-ups</Button>
+          <Button href={`mailto:${emails.volunteers}`} variant="white">Email volunteers@</Button>
+        </div>
       </div>
-    )}
-    <p class="mt-4 text-sm text-body-soft">
-      Note: helping at school requires an LWSD volunteer application —
-      <a href="#[VERIFY-lwsd-volunteer-url]" class="font-bold text-brand-dark">apply here</a> (takes ~10 minutes, renews every two years).
-      Middle/high-school students can volunteer too via the student application — great for service hours.
-    </p>
+    </div>
   </section>
 
   <section class="mx-auto max-w-[1060px] px-6 pb-12">
@@ -67,7 +70,7 @@ const roles = [
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
           <div class="mb-1 flex items-center justify-between gap-4">
             <h3 class="font-display text-lg font-bold">{title}</h3>
-            <span class="rounded-full border-2 border-ink bg-peach px-3 py-0.5 text-xs font-extrabold">{time}</span>
+            <span class="shrink-0 rounded-full border-2 border-ink bg-peach px-3 py-0.5 text-xs font-extrabold">{time}</span>
           </div>
           <p class="text-[15px] text-body-soft">{d}</p>
         </div>
@@ -75,11 +78,24 @@ const roles = [
     </div>
   </section>
 
+  <section class="mx-auto max-w-[1060px] px-6 pb-12">
+    <h2 class="mb-2 font-display text-3xl font-extrabold">Chairs open for {schoolYear}</h2>
+    <p class="mb-5 max-w-[60ch] text-[15.5px] text-body-soft">
+      Each chair works with a VP who knows how it runs. Co-chairs welcome — bring a friend.
+    </p>
+    <div class="flex flex-wrap gap-2.5">
+      {openChairs.map((c) => (
+        <span class="rounded-full border-2 border-ink bg-white px-4 py-2 text-[14.5px] font-bold shadow-sticker-sm">{c}</span>
+      ))}
+    </div>
+  </section>
+
   <section class="mx-auto max-w-[1060px] px-6 pb-16">
     <Band>
-      <Fragment slot="title">Not sure where you fit?</Fragment>
-      Tell us what you're good at (or want to try) and how much time you have — we'll match you.
-      <Button slot="action" href="mailto:volunteers@mannptsa.org" variant="white">volunteers@mannptsa.org</Button>
+      <Fragment slot="title">Thinking about a bigger role?</Fragment>
+      See who's on the board and which seats are open — every office can be shared, and outgoing
+      officers train you in.
+      <Button slot="action" href={`${base}/about/`} variant="white">Meet the board</Button>
     </Band>
   </section>
 </Base>

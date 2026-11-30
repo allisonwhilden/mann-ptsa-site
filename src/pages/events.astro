@@ -4,22 +4,25 @@ import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
 import EventCard from '../components/EventCard.astro';
 import { getUpcomingEvents } from '../lib/events';
+import { links, emails } from '../config/links';
+import { yearlyEvents } from '../data/school-year';
 
 const upcomingEvents = await getUpcomingEvents(12);
 ---
 
-<Base title="Events & calendar" description="Everything happening at Horace Mann — PTSA events, meetings, and programs, always current, with one-tap calendar subscribe.">
+<Base title="Events & calendar" description="Everything happening at Horace Mann — PTSA events and meetings, always current, with one-tap subscribe for Google, Apple, and Outlook calendars.">
   <PageHero kicker="Events" title="What's coming up at Mann." dotgrid>
     <p>
-      The calendar below is the live source of truth — kept current by real humans the moment
-      plans change. Subscribe once and every event lands on your phone automatically.
+      Pulled straight from the PTSA calendar several times a day. Subscribe once and every event —
+      and every change — lands on your phone automatically.
     </p>
   </PageHero>
 
   <section class="mx-auto max-w-[1060px] px-6 py-12">
     <div class="mb-8 flex flex-wrap gap-4">
-      <Button href="#[VERIFY-google-calendar-url]">Open live calendar</Button>
-      <Button href="#[VERIFY-ics-subscribe-url]" variant="white">Subscribe (Google / Apple / Outlook)</Button>
+      <Button href={links.calendarGoogleAdd}>Add to Google Calendar</Button>
+      <Button href={links.calendarWebcal} variant="white">Add to Apple / Outlook</Button>
+      <Button href={links.calendarPage} variant="white">Month view</Button>
     </div>
 
     <h2 class="mb-6 font-display text-3xl font-extrabold">Next up</h2>
@@ -33,34 +36,38 @@ const upcomingEvents = await getUpcomingEvents(12);
       </div>
     ) : (
       <div class="max-w-md rounded-(--radius-card) border-[3px] border-dashed border-ink/40 bg-white p-6">
-        <h3 class="mb-1 font-display text-lg font-bold">Summer mode 🐴</h3>
+        <h3 class="mb-1 font-display text-lg font-bold">Quiet stretch on the calendar 🐴</h3>
         <p class="text-sm text-body-soft">
-          Nothing on the calendar yet — 2026–27 events appear here automatically as they're
-          scheduled. Subscribe above and they'll land straight on your phone.
+          New events appear here automatically as they're scheduled. Subscribe above and they'll
+          land straight on your phone.
         </p>
       </div>
     )}
     <p class="mt-4 text-sm text-body-soft">
-      This list rebuilds from the PTSA calendar feed several times a day; for same-day changes
-      the live calendar link above is always exact.
+      Same-day change? The month view is always exact. School closures and early releases are on the
+      <a href={links.districtCalendar} class="font-bold text-brand-dark">LWSD district calendar</a>.
     </p>
   </section>
 
   <section class="mx-auto max-w-[1060px] px-6 pb-16">
-    <h2 class="mb-6 font-display text-3xl font-extrabold">The big ones every year</h2>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {[
-        ['🎬', 'Movie Night', 'Fall + winter — field or gym, free popcorn energy.'],
-        ['🎨', 'Art Night & Auction', 'Kid art, silent auction, community showcase.'],
-        ['🧪', 'Science Fair', 'Spring — hypotheses, glitter, triumph.'],
-        ['🎪', 'The Carnival', 'June — the best night of the year, full stop.'],
-      ].map(([emoji, title, d]) => (
-        <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
-          <span class="text-3xl">{emoji}</span>
-          <h3 class="mt-2 mb-1 font-display text-lg font-bold">{title}</h3>
-          <p class="text-sm text-body-soft">{d}</p>
+    <h2 class="mb-2 font-display text-3xl font-extrabold">The year at a glance</h2>
+    <p class="mb-6 max-w-[60ch] text-[15.5px] text-body-soft">
+      The rhythm of a Mann school year. Exact dates land on the calendar as each event is set —
+      and every one of these needs volunteers.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {yearlyEvents.map(([month, items]) => (
+        <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-5 shadow-sticker-sm">
+          <h3 class="mb-1.5 font-display font-extrabold text-brand-dark">{month}</h3>
+          <ul class="space-y-0.5 text-[15px] text-body-soft">
+            {items.map((x) => <li>{x}</li>)}
+          </ul>
         </div>
       ))}
     </div>
+    <p class="mt-4 text-sm text-body-soft">
+      * Run by the school, not the PTSA. Want to help make an event happen?
+      <a href={`mailto:${emails.volunteers}`} class="font-bold text-brand-dark">{emails.volunteers}</a>
+    </p>
   </section>
 </Base>
