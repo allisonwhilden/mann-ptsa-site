@@ -8,7 +8,7 @@ import { board, openSeats, upcomingMeetings, schoolYear, fmtDate } from '../data
 const contacts: [string, string][] = [
   [emails.president, 'General questions, bylaws, budget'],
   [emails.volunteers, 'Volunteering'],
-  [emails.enrichment, 'Enrichment classes + confidential financial aid'],
+  [emails.enrichment, 'Enrichment classes & instrument loans'],
   [emails.events, 'Events'],
   [emails.fundraising, 'Fundraising & donations'],
   [emails.art, 'Art program'],
@@ -83,7 +83,7 @@ const committees = [
       <div>
         <h2 class="mb-2 font-display text-3xl font-extrabold">Board {schoolYear}</h2>
         <p class="mb-4 text-[15.5px] text-body-soft">
-          {openSeats} seats are <b class="text-brand-dark">open</b>. Every office can be co-led,
+          {openSeats > 0 && <>{openSeats} {openSeats === 1 ? 'seat is' : 'seats are'} <b class="text-brand-dark">open</b>. </>}Every office can be co-led,
           and outgoing officers train you in. Interested?{' '}
           <a href={`mailto:${emails.president}`} class="font-bold text-brand-dark">{emails.president}</a>
         </p>

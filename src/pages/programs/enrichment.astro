@@ -8,6 +8,7 @@ import { enrichmentSessions, today } from '../../data/school-year';
 const status = (s: (typeof enrichmentSessions)[number]) =>
   today >= s.enrollOpen && today <= s.enrollClose ? 'Enrolling now'
   : today < s.enrollOpen ? 'Upcoming'
+  : today < s.classesStart ? 'Enrollment closed'
   : today <= s.classesEnd ? 'In session'
   : 'Finished';
 ---
@@ -45,7 +46,7 @@ const status = (s: (typeof enrichmentSessions)[number]) =>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[860px] px-6 pb-16">
+  <section class="mx-auto max-w-[860px] px-6 pb-12">
     <h2 class="mb-5 font-display text-3xl font-extrabold">Music: choir, band & orchestra 🎺</h2>
     <div class="space-y-5 rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
       <p class="text-[15.5px] text-body-soft">
@@ -58,12 +59,28 @@ const status = (s: (typeof enrichmentSessions)[number]) =>
         students — mention Horace Mann Elementary.
       </p>
       <div class="rounded-xl border-2 border-ink bg-peach p-4 text-[15px] text-body-soft">
-        💛 <b>Cost should never keep a kid out.</b> If renting an instrument is a barrier, PTSA
-        volunteers will help find a free instrument your student can borrow — and financial aid is
-        available for enrichment classes too. Email
-        <a href={`mailto:${emails.enrichment}`} class="font-bold text-brand-dark">{emails.enrichment}</a>; it's confidential.
+        💛 <b>Instrument cost is a barrier?</b> PTSA volunteers will help find a free instrument
+        your student can borrow — email
+        <a href={`mailto:${emails.enrichment}`} class="font-bold text-brand-dark">{emails.enrichment}</a>.
       </div>
       <Button href={links.musicRegistration} variant="white">Music class options</Button>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[860px] px-6 pb-16">
+    <h2 class="mb-5 font-display text-3xl font-extrabold">Financial support</h2>
+    <div class="space-y-4 rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
+      <p class="text-[15.5px] text-body-soft">
+        Financial aid is available for any family that needs it. Contact the school counselor,
+        <b>Ms. Douglas</b> (<a href={`mailto:${links.counselorEmail}`} class="font-bold text-brand-dark">{links.counselorEmail}</a>),
+        who will give you a <b>code for $100 off tuition</b> to enter at checkout — one code per
+        child per year. Other support may be available depending on your circumstances.
+      </p>
+      <p class="text-[15.5px] text-body-soft">
+        <b>Parent chaperones:</b> the child of a parent chaperone is enrolled in the class for
+        free, and families with financial need are prioritized when chaperones are selected.
+      </p>
+      <Button href={links.enrichmentChaperoneApp} variant="white">Apply to be a chaperone</Button>
     </div>
   </section>
 </Base>

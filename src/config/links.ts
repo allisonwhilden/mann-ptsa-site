@@ -38,6 +38,10 @@ export const links = {
   // Programs
   enrichmentRegistration: 'https://www.homeroom.com/sites/mann-elementary-redmond/enrichment',
   musicRegistration: 'https://www.homeroom.com/sites/mann-elementary-redmond/music',
+  enrichmentChaperoneApp:
+    'https://forms.office.com/Pages/ResponsePage.aspx?id=jcuo9PZrhk-WitHLD4FlvAzTrMdyMd5GqF9oW5gwhCxUNFQyNVRWT0lWVFdYQ1pPVFhZMDZOMjVONyQlQCN0PWcu',
+  // Enrichment tuition aid runs through the school counselor (live Enrichment page).
+  counselorEmail: 'ldouglas@lwsd.org',
   mathClubSignup: `${OSP}/Packet/MathClub`,
   mathChallenge: 'https://www.mathinaction.org/horace-mann.html',
   mathIsCool: 'https://www.academicsarecool.com/#/home',

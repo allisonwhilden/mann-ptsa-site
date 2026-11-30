@@ -60,10 +60,10 @@ export const yearlyEvents: [string, string[]][] = [
 ];
 
 // ── After-school enrichment sessions ─────────────────────────────────────
-export const enrichmentSessions: { name: string; enrollOpen: string; enrollClose: string; enroll: string; classes: string; classesEnd: string }[] = [
-  { name: 'Fall 2026', enrollOpen: '2026-09-13', enrollClose: '2026-09-23', enroll: 'Sep 13 (5 pm) – Sep 23', classes: 'Sep 28 – Dec 11 (9–10 weeks)', classesEnd: '2026-12-11' },
-  { name: 'Winter 2027', enrollOpen: '2026-12-14', enrollClose: '2027-01-05', enroll: 'Dec 14 – Jan 5', classes: 'Jan 11 – Apr 2 (8–12 weeks)', classesEnd: '2027-04-02' },
-  { name: 'Spring 2027', enrollOpen: '2027-03-22', enrollClose: '2027-04-06', enroll: 'Mar 22 – Apr 6', classes: 'Apr 19 – Jun 6 (6–7 weeks)', classesEnd: '2027-06-06' },
+export const enrichmentSessions: { name: string; enrollOpen: string; enrollClose: string; enroll: string; classes: string; classesStart: string; classesEnd: string }[] = [
+  { name: 'Fall 2026', enrollOpen: '2026-09-13', enrollClose: '2026-09-23', enroll: 'Sep 13 (5 pm) – Sep 23', classes: 'Sep 28 – Dec 11 (9–10 weeks)', classesStart: '2026-09-28', classesEnd: '2026-12-11' },
+  { name: 'Winter 2027', enrollOpen: '2026-12-14', enrollClose: '2027-01-05', enroll: 'Dec 14 – Jan 5', classes: 'Jan 11 – Apr 2 (8–12 weeks)', classesStart: '2027-01-11', classesEnd: '2027-04-02' },
+  { name: 'Spring 2027', enrollOpen: '2027-03-22', enrollClose: '2027-04-06', enroll: 'Mar 22 – Apr 6', classes: 'Apr 19 – Jun 6 (6–7 weeks)', classesStart: '2027-04-19', classesEnd: '2027-06-06' },
 ];
 /** Session whose enrollment is open now, else the next one to open. */
 export const enrollmentNow = enrichmentSessions.find((s) => today >= s.enrollOpen && today <= s.enrollClose);
