@@ -47,6 +47,21 @@ const get = async (url) => {
   return { status: res.status, text: await res.text(), finalUrl: res.url };
 };
 
+/**
+ * OurSchoolPages answers a missing page with HTTP 200 after redirecting to
+ * /Home/Error404 (verified 2026-11-30), so status codes alone can't detect a
+ * dead link. Treat a landing on an error page — or a bounce to the bare site
+ * root from a deeper path — as gone.
+ */
+const softDead = (requested, finalUrl) => {
+  const f = new URL(finalUrl);
+  if (/\/error\d*|\/home\/error/i.test(f.pathname)) return `redirects to an error page (${f.pathname})`;
+  const r = new URL(requested);
+  if (r.pathname.length > 1 && (f.pathname === '/' || /^\/home\/?$/i.test(f.pathname)) && !/^\/home\/?$/i.test(r.pathname))
+    return `redirects to the site's home page (${f.origin}${f.pathname})`;
+  return null;
+};
+
 /** Main content text as "lines" (one per text node), minus menus, footer, and the home-page calendar widget. */
 function mainText(html) {
   let t = html
@@ -88,8 +103,9 @@ for (const [path, mirroredIn] of WATCH) {
     sections.push(`### ⚠️ /${path}\nCould not fetch (${e.name}). Will retry next week.`);
     continue;
   }
-  if (page.status !== 200) {
-    sections.push(`### ⚠️ /${path}\nLive page returned HTTP ${page.status} — it may have moved or been removed.\nMirrored in: \`${mirroredIn}\``);
+  const gone = page.status === 200 ? softDead(`${OSP}/${path}`, page.finalUrl) : `returned HTTP ${page.status}`;
+  if (gone) {
+    sections.push(`### ⚠️ /${path}\nLive page ${gone} — it may have moved or been removed.\nMirrored in: \`${mirroredIn}\``);
     continue;
   }
   const now = mainText(page.text);
@@ -112,11 +128,12 @@ const urls = [...new Set([...linkSrc.matchAll(/'(https:\/\/[^']+)'|`\$\{OSP\}([^
 const broken = [];
 for (const url of urls) {
   try {
-    const { status } = await get(url);
+    const { status, finalUrl } = await get(url);
     // Many big sites refuse automated checks (401/403/405/429/503/999). That's
     // "can't tell", not "dead" — only report statuses that mean the link is gone.
     const blocked = [401, 403, 405, 429, 503, 999].includes(status);
     if (status >= 400 && !blocked) broken.push(`- ${url} → HTTP ${status}`);
+    else if (status < 400 && softDead(url, finalUrl)) broken.push(`- ${url} → ${softDead(url, finalUrl)}`);
   } catch (e) {
     broken.push(`- ${url} → ${e.name}`);
   }

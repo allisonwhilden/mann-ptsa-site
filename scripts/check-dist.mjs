@@ -46,11 +46,22 @@ const resolve = (path) => {
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const where = '/' + relative(DIST, file);
-  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
-
-  for (const marker of ['[VERIFY', 'BUILD NOTE', 'TODO', 'lorem ipsum']) {
-    if (text.toLowerCase().includes(marker.toLowerCase())) problems.push(`${where}: contains "${marker}"`);
+  // Visible text only (tags, attributes, and URLs stripped) so a link like
+  // "mastodon.social" or a form id can't trip the TODO check.
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  const markers = [
+    ['[VERIFY', (t) => t.includes('[VERIFY')],
+    ['BUILD NOTE', (t) => t.includes('BUILD NOTE')],
+    ['TODO', (t) => /\bTODO\b/.test(t)],
+    ['lorem ipsum', (t) => /lorem ipsum/i.test(t)],
+  ];
+  for (const [name, found] of markers) {
+    if (found(text)) problems.push(`${where}: contains "${name}"`);
   }
+  // Placeholder links hidden in attributes, e.g. href="#[VERIFY-url]"
+  if (/href="[^"]*\[VERIFY/.test(html)) problems.push(`${where}: placeholder link (href contains [VERIFY)`);
   for (const m of html.matchAll(/href="(#[^"]*)"/g)) {
     if (m[1] === '#' || m[1].startsWith('#[')) { problems.push(`${where}: dead link href="${m[1]}"`); continue; }
     if (m[1] !== '#main' && !idsOf(file).has(m[1].slice(1))) problems.push(`${where}: anchor ${m[1]} has no matching id`);
