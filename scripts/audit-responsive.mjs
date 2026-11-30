@@ -4,7 +4,7 @@ import { mkdirSync } from 'fs';
 const OUT = process.argv[2] ?? 'shots';
 mkdirSync(OUT, { recursive: true });
 
-const pages = ['', 'start-here/', 'join/', 'give/', 'events/', 'volunteer/', 'directory/', 'about/', 'design/system/', '404'];
+const pages = ['', 'start-here/', 'join/', 'give/', 'events/', 'volunteer/', 'directory/', 'about/', 'privacy/', 'programs/', 'programs/enrichment/', 'programs/arts/', 'programs/math/', 'programs/science-fair/', 'programs/school-life/', '404'];
 const viewports = [
   { name: 'mobile', width: 375, height: 750 },
   { name: 'tablet', width: 768, height: 900 },
@@ -18,7 +18,7 @@ for (const vp of viewports) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await ctx.newPage();
   for (const p of pages) {
-    const slug = p === '' ? 'home' : p.replaceAll('/', '') || 'home';
+    const slug = p === '' ? 'home' : p.replace(/\/$/, '').replaceAll('/', '-');
     await page.goto(`http://127.0.0.1:4321/${p}`, { waitUntil: 'networkidle' });
     // horizontal overflow check
     const m = await page.evaluate(() => {
