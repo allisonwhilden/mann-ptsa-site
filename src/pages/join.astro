@@ -3,46 +3,53 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
 import Band from '../components/Band.astro';
+import { links, emails } from '../config/links';
+import { schoolYear } from '../data/school-year';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const tiers = [
-  { name: 'Individual', price: '$[VERIFY]', d: 'One adult. Full voting membership.' },
-  { name: 'Dual', price: '$[VERIFY]', d: 'Two adults in the same family (same household not required). Two votes.' },
-  { name: 'Staff', price: '$[VERIFY]', d: 'Horace Mann staff — we would love to have you.' },
+  { name: 'Individual', d: 'Covers one person (or one organization). One vote at general membership meetings.' },
+  { name: 'Dual', d: 'Covers two adults in the same family — they don’t need to share a household. Two votes.' },
 ];
 
 const perks = [
-  'Early access to after-school enrichment class registration — they fill fast [VERIFY perk carries into 2026–27]',
-  'Access to the family directory (opt-in) — playdates and carpools, unlocked',
-  'A vote at general membership meetings on budget, programs, and elections',
-  'WSPTA member discounts — car rentals, theme parks, printing, and more',
-  'First access to in-school volunteering opportunities + the newsletter',
+  'Member discounts through Washington State PTA — car rentals, theme parks, printing, and more',
+  'The PTSA newsletter, plus first access to in-school volunteering opportunities',
+  'A voice and a vote at general membership meetings: budget, grants, and elections',
+  'Access to the members-only family directory',
+  'Your dues fund curriculum-based programs and community events for every Colt',
+];
+
+const faq = [
+  ['Do I need to renew every year?', 'Yes. Whenever you join, membership runs for the school year and needs renewing each fall. It includes state and national PTA membership, but not PTSA membership at other schools.'],
+  ['Does joining mean I have to volunteer?', 'No. There’s no time or financial commitment beyond your membership — signing up on its own makes a real difference.'],
+  ['What if the cost is hard right now?', 'Scholarships are available at checkout, no questions asked.'],
+  ['Who can join?', 'Everyone: parents, guardians, grandparents, staff, and community members, regardless of citizenship or residency status.'],
 ];
 ---
 
-<Base title="Join" description="Join the Horace Mann PTSA — two minutes online, open to everyone, and every membership funds programs kids love.">
-  <PageHero kicker="Membership 2026–27" title="Two minutes. A whole year of good." dotgrid>
+<Base title="Join" description="Join the Horace Mann PTSA — open to everyone, two minutes online, scholarships available, and every membership funds programs for every kid.">
+  <PageHero kicker={`Membership ${schoolYear}`} title="Two minutes. A whole year of good." dotgrid>
     <p>
-      Membership is open to <b>everyone</b> — parents, guardians, grandparents, staff, and
-      neighbors, regardless of citizenship or residency status. Joining never signs you up to
-      volunteer. It just makes the good stuff possible.
+      Membership is open to <b>everyone</b>, and joining never signs you up to volunteer. The
+      PTSA is a membership-driven association — every family who joins strengthens our voice for
+      Mann's students. Our goal is 100% membership.
     </p>
   </PageHero>
 
   <section class="mx-auto max-w-[1060px] px-6 py-12">
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-2">
       {tiers.map((t) => (
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
-          <h2 class="font-display text-xl font-bold">{t.name}</h2>
-          <p class="my-2 font-display text-4xl font-extrabold text-brand">{t.price}</p>
-          <p class="text-[15px] text-body-soft">{t.d}</p>
+          <h2 class="mb-2 font-display text-2xl font-extrabold text-brand-dark">{t.name}</h2>
+          <p class="text-[15.5px] text-body-soft">{t.d}</p>
         </div>
       ))}
     </div>
     <p class="mt-4 text-sm text-body-soft">
-      Memberships run per school year and renew each fall. Cost should never be a barrier —
-      email <a href="mailto:membership@mannptsa.org" class="font-bold text-brand-dark">membership@mannptsa.org [VERIFY address]</a> and we'll quietly sort it out.
+      You'll see the price for each option at checkout. <b>Scholarships are available at checkout,
+      no questions asked.</b>
     </p>
   </section>
 
@@ -53,7 +60,7 @@ const perks = [
         <ul class="space-y-3">
           {perks.map((p) => (
             <li class="flex gap-3 text-[15.5px] text-body-soft">
-              <span class="mt-0.5 font-extrabold text-brand">★</span>
+              <span class="mt-0.5 font-extrabold text-brand-dark" aria-hidden="true">★</span>
               <span>{p}</span>
             </li>
           ))}
@@ -62,25 +69,41 @@ const perks = [
       <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
         <h2 class="mb-3 font-display text-xl font-bold">How joining works</h2>
         <ol class="list-decimal space-y-2 pl-5 text-[15.5px] text-body-soft">
-          <li>Tap the button below — checkout opens on <b>Givebacks</b>, our membership partner (it's also Washington State PTA's official system).</li>
-          <li>Pick your membership, pay online, done.</li>
-          <li>Your e-membership card arrives by email; keep it for WSPTA discounts.</li>
-          <li>Renewing next year takes one minute — same place, same login.</li>
+          <li>Tap <b>Join the PTSA</b> — it opens our secure sign-up on the PTSA's membership system.</li>
+          <li>Sign in, or create a family account if it's your first time.</li>
+          <li>Add your family's info, choose Individual or Dual, and check out online.</li>
+          <li>Next fall, renewing takes a minute — same place, same account.</li>
         </ol>
         <div class="mt-5">
-          <Button href="#[VERIFY-givebacks-store-url]">Join on Givebacks</Button>
+          <Button href={links.join}>Join the PTSA</Button>
         </div>
-        <p class="mt-3 text-xs text-body-soft">Prefer paper or cash? Forms are available at the front office. [VERIFY]</p>
       </div>
     </div>
+  </section>
+
+  <section class="mx-auto max-w-[860px] px-6 pb-12">
+    <h2 class="mb-5 font-display text-3xl font-extrabold">Membership FAQ</h2>
+    <div class="space-y-3">
+      {faq.map(([q, a]) => (
+        <details class="group rounded-(--radius-card) border-[3px] border-ink bg-white shadow-sticker-sm">
+          <summary class="cursor-pointer list-none px-5 py-4 font-display font-bold [&::-webkit-details-marker]:hidden">
+            <span class="mr-2 inline-block text-brand-dark transition-transform group-open:rotate-90" aria-hidden="true">›</span>{q}
+          </summary>
+          <p class="px-5 pb-5 text-[15.5px] text-body-soft">{a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-body-soft">
+      Other questions? <a href={`mailto:${emails.president}`} class="font-bold text-brand-dark">{emails.president}</a>
+    </p>
   </section>
 
   <section class="mx-auto max-w-[1060px] px-6 pb-16">
     <Band>
       <Fragment slot="title">Already a member? You're the reason this works.</Fragment>
-      Check what's coming up, opt into the directory, or grab a volunteer shift — whatever fits
-      your season.
-      <Button slot="action" href={`${base}/volunteer/`} variant="white">See volunteer shifts</Button>
+      Check what's coming up, look up a family in the directory, or grab a volunteer shift —
+      whatever fits your season.
+      <Button slot="action" href={`${base}/volunteer/`} variant="white">Ways to help</Button>
     </Band>
   </section>
 </Base>

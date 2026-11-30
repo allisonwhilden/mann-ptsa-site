@@ -2,9 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
+import { links, emails } from '../../config/links';
 ---
 
-<Base title="Math Club" description="Horace Mann's Math Club: math nights, biweekly challenges, and competitive teams like Math is Cool — with financial help so every kid can join.">
+<Base title="Math Club" description="Horace Mann's Math Club: math nights, challenges, and competitions — with financial help so every kid can take part.">
   <PageHero kicker="Programs · Math" title="Where math is the fun part." dotgrid>
     <p>
       Sign up for the Math Club list and get invited to everything the team runs: math nights,
@@ -15,27 +16,35 @@ import Button from '../../components/Button.astro';
 
   <section class="mx-auto max-w-[860px] px-6 py-12">
     <div class="mb-8 flex flex-wrap gap-4">
-      <Button href="#[VERIFY-mathclub-signup-url]">Join the Math Club list</Button>
-      <Button href="mailto:math@mannptsa.org" variant="white">math@mannptsa.org</Button>
+      <Button href={links.mathClubSignup}>Join the Math Club list</Button>
+      <Button href={`mailto:${emails.math}`} variant="white">{emails.math}</Button>
     </div>
 
     <div class="space-y-6">
       <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
-        <h2 class="mb-2 font-display text-2xl font-extrabold">Math contests 🏆</h2>
-        <p class="text-[15.5px] text-body-soft">
-          Mann fields teams for <b>Math is Cool</b> (grades 4–5 — team problem-solving plus
-          individual rounds; ~20 students per grade, with an internal qualifying exam when interest
-          overflows) and runs <b>Math Challenge</b> problem sets through the year. Registration
-          windows and dates land in the newsletter each fall. [VERIFY 2026–27 contest calendar]
+        <h2 class="mb-2 font-display text-2xl font-extrabold">Math Challenge 🧩</h2>
+        <p class="mb-4 text-[15.5px] text-body-soft">
+          Problem sets released through the year for students to work on at home and submit.
+          Current problems and past solutions live on the Math in Action site.
         </p>
+        <Button href={links.mathChallenge} variant="white">This year's challenges</Button>
       </div>
-      <div class="rounded-(--radius-card) border-[3px] border-ink bg-peach p-7 shadow-sticker">
-        <h2 class="mb-2 font-display text-2xl font-extrabold">Parents: K–3 needs you</h2>
-        <p class="text-[15.5px] text-body-soft">
-          The club is recruiting parents/guardians to lead new K–3 math enrichment sessions — no
-          math degree required, materials provided. Email
-          <a href="mailto:math@mannptsa.org" class="font-bold text-brand-dark">math@mannptsa.org</a> to help.
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
+        <h2 class="mb-2 font-display text-2xl font-extrabold">Competitions 🏆</h2>
+        <p class="mb-3 text-[15.5px] text-body-soft">
+          <b>Math is Cool</b> (grades 4–5) is team-based problem solving plus individual rounds.
+          The organizers are still looking for a venue in our area this year, so it isn't confirmed
+          yet. If it happens, spots are limited to 20 students per grade. Watch the Math Club list
+          for updates.
         </p>
+        <p class="mb-4 text-[15.5px] text-body-soft">
+          The PTSA may offer preparation classes during winter enrichment, with registration in
+          December alongside other classes.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={links.mathIsCool} variant="white">Math is Cool</Button>
+          <Button href={links.mathKangaroo} variant="white">Math Kangaroo</Button>
+        </div>
       </div>
     </div>
   </section>

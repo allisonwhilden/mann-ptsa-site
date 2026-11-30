@@ -2,84 +2,107 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
+import { links, emails } from '../config/links';
+import { board, openSeats, upcomingMeetings, schoolYear, fmtDate } from '../data/school-year';
 
-// 2026–27 board as elected (source: site crawl, July 2026). OPEN = recruiting!
-const board = [
-  ['Co-Presidents', 'Amy Compton · Bruno Lewin'],
-  ['Secretary', 'Jessica Seargeant'],
-  ['Co-Treasurers', 'Dave Machaj · Mayur Upalekar'],
-  ['Co-VPs of Art', 'Tonya Volegova · Shilpi Sharma'],
-  ['Co-VPs of Communications', 'Neha Purohit · OPEN'],
-  ['Co-VPs of Enrichment', 'Samatha Mannem · Sucheta Karoor'],
-  ['Co-VPs of Volunteers', 'Becca Brown · OPEN'],
-  ['Co-VPs of Advocacy', 'OPEN · OPEN'],
-  ['Co-VPs of Events', 'OPEN · OPEN'],
-  ['Co-VPs of Fundraising', 'OPEN · OPEN'],
+const contacts: [string, string][] = [
+  [emails.president, 'General questions, bylaws, budget'],
+  [emails.volunteers, 'Volunteering'],
+  [emails.enrichment, 'Enrichment classes + confidential financial aid'],
+  [emails.events, 'Events'],
+  [emails.fundraising, 'Fundraising & donations'],
+  [emails.art, 'Art program'],
+  [emails.comm, 'Newsletter & website'],
+  [emails.treasurer, 'Reimbursements & finances'],
 ];
 
 const committees = [
   ['Enrichment', 'After-school classes, assemblies, math, science fair, book fair'],
-  ['Events & Fundraising', 'Back-to-school, dances, movie nights, spirit wear, carnival'],
-  ['Art', 'Art docents, Art Night, kiln, NW art project, Reflections'],
-  ['School Services', 'Awards, birthday books, hospitality, room leads, Watch DOG'],
+  ['Events & Fundraising', 'Back-to-school, dances, movie night, spirit wear, Family Fun Night'],
+  ['Art', 'Art docents, Art Night, kiln, Northwest Art Project, Reflections'],
+  ['School Services', 'Awards, birthday books, hospitality, classroom leads'],
+  ['Advocacy / F.A.C.E.', 'Emergency preparedness, legislative, sustainability, special needs, family & community engagement'],
 ];
 ---
 
-<Base title="About" description="Who we are: the Horace Mann Elementary PTSA — mission, board, committees, meetings, and how to reach us.">
+<Base title="About" description="The Horace Mann Elementary PTSA: mission, board, committees, meetings, documents, and how to reach us.">
   <PageHero kicker="About us" title="Parents + teachers, organized." dotgrid>
     <p>
-      The Horace Mann PTSA (unit 2.8.37) is a 501(c)(3) nonprofit and part of the Washington State
-      PTA. Our mission: make every child's potential a reality — at Mann that means funding
-      enrichment, backing teachers, and building the kind of community where every Colt belongs.
+      The Horace Mann PTSA (unit 2.8.37) is a volunteer-run 501(c)(3) nonprofit and part of the
+      Washington State PTA. We're dedicated to fostering a supportive and inclusive school
+      community — enhancing the educational experience, advocating for all students, and
+      empowering families to actively engage in their children's growth and success.
     </p>
   </PageHero>
 
-  <section class="mx-auto max-w-[1060px] px-6 py-12" id="meetings">
+  <section class="mx-auto max-w-[1060px] px-6 py-12">
     <div class="grid items-start gap-10 md:grid-cols-2">
       <div>
-        <h2 class="mb-4 font-display text-3xl font-extrabold">Meetings</h2>
+        <h2 id="meetings" class="mb-4 scroll-mt-6 font-display text-3xl font-extrabold">Meetings</h2>
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
-          <p class="mb-3 text-[15.5px] text-body-soft">
-            <b>General membership meetings</b> happen several times a year, typically 6:00 pm in the
-            school library. Every member votes: budget, programs, elections. <b>Board meetings</b>
-            alternate months, and meeting recaps are published after each one.
+          <p class="mb-4 text-[15.5px] text-body-soft">
+            <b>General meetings</b> are where members discuss and vote — on the budget, grant
+            proposals, and elections. <b>Board meetings</b> are open to any member. Meetings are
+            held at Horace Mann Elementary.
           </p>
-          <p class="text-[15.5px] text-body-soft">
-            First meeting of 2026–27: <b>[VERIFY date]</b> · Agendas &amp; minutes: <a href="#[VERIFY-minutes-location]" class="font-bold text-brand-dark">meeting documents</a>
-          </p>
+          {upcomingMeetings.length > 0 ? (
+            <ul class="mb-4 divide-y-2 divide-ink/10 border-y-2 border-ink/10">
+              {upcomingMeetings.slice(0, 4).map((m) => (
+                <li class="flex justify-between gap-4 py-2.5 text-[15.5px]">
+                  <span class="font-display font-bold">{fmtDate(m.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                  <span class="text-body-soft">{m.kind} meeting</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mb-4 text-[15.5px] text-body-soft">The {schoolYear} meeting schedule is complete — next year's dates are posted each fall.</p>
+          )}
+          <Button href={links.meetingsPage} variant="white">Agendas & meeting recaps</Button>
         </div>
-        <h2 class="mt-10 mb-4 font-display text-3xl font-extrabold">Contact</h2>
+
+        <h2 id="contact" class="mt-10 mb-4 scroll-mt-6 font-display text-3xl font-extrabold">Contact</h2>
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
-          <p class="mb-3 text-[15.5px] text-body-soft">
-            [BUILD NOTE: contact form lands here — per-topic routing to the right chair, auto-reply
-            with expectations. Until wired:]
+          <p class="mb-4 text-[15.5px] text-body-soft">
+            Not sure who to ask? Use the contact form and it gets routed to the right person.
           </p>
-          <ul class="text-[15.5px] font-bold text-brand-dark">
-            <li><a class="inline-block py-2" href="mailto:volunteers@mannptsa.org">volunteers@mannptsa.org</a> <span class="font-normal text-body-soft">— helping out</span></li>
-            <li><a class="inline-block py-2" href="mailto:enrichment@mannptsa.org">enrichment@mannptsa.org</a> <span class="font-normal text-body-soft">— classes + financial aid (confidential)</span></li>
-            <li><a class="inline-block py-2" href="mailto:events@mannptsa.org">events@mannptsa.org</a> <span class="font-normal text-body-soft">— events</span></li>
-            <li><a class="inline-block py-2" href="mailto:coltconnection@mannptsa.org">coltconnection@mannptsa.org</a> <span class="font-normal text-body-soft">— newsletter</span></li>
+          <Button href={links.contactForm}>Send us a message</Button>
+          <ul class="mt-5 text-[15px]">
+            {contacts.map(([email, what]) => (
+              <li class="flex flex-wrap items-baseline gap-x-2">
+                <a class="inline-block py-2.5 font-bold text-brand-dark" href={`mailto:${email}`}>{email}</a>
+                <span class="text-body-soft">— {what}</span>
+              </li>
+            ))}
           </ul>
-          <p class="mt-3 text-sm text-body-soft">
-            School office: 17001 NE 104th St, Redmond · Safe arrival: 425-936-2611 [VERIFY]
+          <p class="mt-4 text-sm text-body-soft">
+            Horace Mann Elementary · 17001 NE 104th St, Redmond, WA 98052
           </p>
         </div>
       </div>
 
       <div>
-        <h2 class="mb-4 font-display text-3xl font-extrabold">Board 2026–27</h2>
+        <h2 class="mb-2 font-display text-3xl font-extrabold">Board {schoolYear}</h2>
         <p class="mb-4 text-[15.5px] text-body-soft">
-          <b class="text-brand-dark">OPEN</b> means you. Several offices are waiting for a
-          co-leader — every role can be shared, and outgoing officers train you in.
+          {openSeats} seats are <b class="text-brand-dark">open</b>. Every office can be co-led,
+          and outgoing officers train you in. Interested?{' '}
+          <a href={`mailto:${emails.president}`} class="font-bold text-brand-dark">{emails.president}</a>
         </p>
         <div class="overflow-hidden rounded-(--radius-card) border-[3px] border-ink bg-white shadow-sticker">
-          {board.map(([role, name], i) => (
-            <div class:list={['flex justify-between gap-6 px-6 py-3.5', i !== 0 && 'border-t-2 border-ink/10']}>
-              <span class="font-display font-bold">{role}</span>
-              <span class="text-body-soft">{name}</span>
+          {board.map(([role, people, email], i) => (
+            <div class:list={['px-5 py-3.5', i !== 0 && 'border-t-2 border-ink/10']}>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <span class="font-display font-bold">{role}</span>
+                <a href={`mailto:${email}`} class="text-xs font-bold text-brand-dark">{email}</a>
+              </div>
+              <div class="mt-0.5 flex flex-wrap gap-x-3 text-[15px]">
+                {people.map((p) => p
+                  ? <span class="text-body-soft">{p}</span>
+                  : <span class="font-extrabold text-brand-dark">OPEN</span>)}
+              </div>
             </div>
           ))}
         </div>
+
         <h2 class="mt-10 mb-4 font-display text-3xl font-extrabold">Committees</h2>
         <div class="space-y-4">
           {committees.map(([name, d]) => (
@@ -89,9 +112,19 @@ const committees = [
             </div>
           ))}
         </div>
-        <p class="mt-4 text-sm text-body-soft">
-          Awards we give: the <b>Golden Acorn</b> (WSPTA) and Mann's own <b>Mannie Award</b>, since 2005.
-        </p>
+
+        <h2 class="mt-10 mb-4 font-display text-3xl font-extrabold">Forms & documents</h2>
+        <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker-sm">
+          <ul class="space-y-1 text-[15px]">
+            <li><a href={links.checkRequestForm} class="inline-block py-2.5 font-bold text-brand-dark">Check request (reimbursement) form</a></li>
+            <li><a href={links.grantRequestForm} class="inline-block py-2.5 font-bold text-brand-dark">Grant request form</a></li>
+            <li><a href={links.documentsPage} class="inline-block py-2.5 font-bold text-brand-dark">All forms & documents</a></li>
+          </ul>
+          <p class="mt-2 text-sm text-body-soft">
+            Copies of the bylaws, standing rules, or budget: <a href={`mailto:${emails.president}`} class="font-bold text-brand-dark">{emails.president}</a>.
+            Awards we give: the WSPTA Golden Acorn and Mann's own Mannie Award.
+          </p>
+        </div>
       </div>
     </div>
   </section>

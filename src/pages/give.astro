@@ -2,42 +2,43 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
+import { links, emails, matchingEmployers } from '../config/links';
+import { coltCorral, activePromos, schoolYear } from '../data/school-year';
 
-const budget = [
-  ['After-school enrichment & music', '$[VERIFY]'],
-  ['Art programs (docents, kiln, Art Night)', '$[VERIFY]'],
-  ['Classroom grants & teacher support', '$[VERIFY]'],
-  ['Community events (movie night, carnival)', '$[VERIFY]'],
-  ['Math, science fair & academic programs', '$[VERIFY]'],
+const funds = [
+  ['After-school enrichment & music', 'Classes on campus, plus instrument loans and scholarships so cost never keeps a kid out.'],
+  ['The art program', 'Supplies, docent training, kiln projects, Reflections, and the Northwest Art Project for every classroom.'],
+  ['Classroom grants', 'Teachers and staff propose projects; members vote on them at general meetings.'],
+  ['Community events', 'Bike Derby, Movie Night, Multicultural Night, Art Night, and Colt Family Fun Night.'],
+  ['Staff appreciation', 'Monthly thank-yous and Staff Appreciation Week every May.'],
 ];
 ---
 
-<Base title="Give" description="Support the Colt Corral, Horace Mann PTSA's one-and-done annual giving campaign — 100% funds programs, art, and events for every kid.">
+<Base title="Give" description={`Support the Colt Corral — Horace Mann PTSA's one-and-done annual giving campaign. $${coltCorral.perStudent} per student fully funds the ${schoolYear} year.`}>
   <PageHero kicker="Colt Corral · annual giving" title="One ask. Zero wrapping paper." dotgrid>
     <p>
-      Instead of selling things all year, we make one direct ask: the <b>Colt Corral</b>, our
-      one-and-done giving campaign. A donation of <b>$80 per student</b> [VERIFY 2026–27 amount]
-      fully funds the PTSA year — enrichment, art, classroom grants, and events with no admission
-      fees — but every amount helps and every dollar stays at Mann.
+      Instead of selling things all year, we make one direct ask: the <b>Colt Corral</b>. A
+      one-time gift of <b>${coltCorral.perStudent} per student</b> keeps PTSA programs fully
+      funded for {schoolYear} — but every contribution, big or small, makes a difference, and we
+      know ${coltCorral.perStudent} isn't possible for every family.
     </p>
   </PageHero>
 
   <section class="mx-auto max-w-[1060px] px-6 py-12">
     <div class="grid items-start gap-10 md:grid-cols-[1fr_0.9fr]">
       <div>
-        <h2 class="mb-4 font-display text-3xl font-extrabold">Where the money goes</h2>
+        <h2 class="mb-4 font-display text-3xl font-extrabold">What your gift funds</h2>
         <div class="overflow-hidden rounded-(--radius-card) border-[3px] border-ink bg-white shadow-sticker">
-          {budget.map(([item, amt], i) => (
-            <div class:list={['flex items-baseline justify-between gap-6 px-6 py-4', i !== 0 && 'border-t-2 border-ink/10']}>
-              <span class="text-[15.5px] text-body-soft">{item}</span>
-              <span class="font-display font-extrabold text-brand-dark">{amt}</span>
+          {funds.map(([item, d], i) => (
+            <div class:list={['px-6 py-4', i !== 0 && 'border-t-2 border-ink/10']}>
+              <h3 class="font-display font-bold">{item}</h3>
+              <p class="text-[15px] text-body-soft">{d}</p>
             </div>
           ))}
         </div>
         <p class="mt-4 text-sm text-body-soft">
-          The full budget is approved by members each fall and published in meeting minutes —
-          see <a href="/about/" class="font-bold text-brand-dark">About → Meetings</a>. Year-in-review
-          coming after launch.
+          The budget is approved by members each year. For a copy of the budget, bylaws, or
+          standing rules, email <a href={`mailto:${emails.president}`} class="font-bold text-brand-dark">{emails.president}</a>.
         </p>
       </div>
 
@@ -45,33 +46,63 @@ const budget = [
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
           <h2 class="mb-2 font-display text-xl font-bold">Give to the Colt Corral</h2>
           <p class="mb-3 text-[15px] text-body-soft">
-            One-time or set your own amount. Checkout opens on our payment partner. [VERIFY platform + URL]
+            Give any amount. Families who can give at higher levels get Colts gear as a thank-you:
           </p>
-          <ul class="mb-4 space-y-1 text-[14px] text-body-soft">
-            <li><b class="text-brand-dark">$50</b> → Colts keychain</li>
-            <li><b class="text-brand-dark">$80</b> → keychain + shirt</li>
-            <li><b class="text-brand-dark">$125</b> → keychain + shirt + yearbook</li>
+          <ul class="mb-5 space-y-1.5 text-[15px] text-body-soft">
+            {coltCorral.levels.map(([amt, gift]) => (
+              <li><b class="text-brand-dark">${amt} per student</b> → {gift}</li>
+            ))}
           </ul>
-          <p class="mb-4 text-xs text-body-soft">[VERIFY 2026–27 incentive levels — these are last year's; levels typically end 10/31]</p>
-          <Button href="#[VERIFY-donation-url]">Donate now</Button>
+          <Button href={links.donate}>Donate now</Button>
         </div>
+
         <div class="rounded-(--radius-card) border-[3px] border-ink bg-peach p-7 shadow-sticker">
-          <h2 class="mb-2 font-display text-xl font-bold">Double it for free 💥</h2>
-          <p class="text-[15px] text-body-soft">
-            Many local employers (Microsoft especially) match donations and even pay for volunteer
-            hours. We're a 501(c)(3) — EIN <b>91-1068403</b>. Search “Horace Mann Elementary PTSA”
-            in your company's giving portal, or email
-            <a href="mailto:treasurer@mannptsa.org" class="font-bold text-brand-dark">treasurer@mannptsa.org [VERIFY]</a> for help.
+          <h2 class="mb-2 font-display text-xl font-bold">Double it through your employer 💥</h2>
+          <p class="mb-3 text-[15px] text-body-soft">
+            Many local employers match donations — and some pay for your volunteer hours too. We're
+            a 501(c)(3), EIN <b>91-1068403</b>. Search the full name <b>“Horace Mann Elementary
+            PTSA”</b> in your company's giving portal:
           </p>
-        </div>
-        <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-7 shadow-sticker">
-          <h2 class="mb-2 font-display text-xl font-bold">No-cost ways to give</h2>
-          <p class="text-[15px] text-body-soft">
-            Fred Meyer Community Rewards, employer volunteer-hour matching, and donating your time —
-            all of it counts. [VERIFY current passive-fundraising programs]
-          </p>
+          <div class="flex flex-wrap gap-2">
+            {matchingEmployers.map(([name, url]) => (
+              <a href={url} class="inline-block rounded-full border-2 border-ink bg-white px-3 py-2 text-sm font-extrabold text-ink no-underline shadow-sticker-sm hover:bg-paper">{name}</a>
+            ))}
+          </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="mx-auto max-w-[1060px] px-6 pb-16">
+    <h2 class="mb-6 font-display text-3xl font-extrabold">Free ways to give</h2>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {activePromos.map((p) => (
+        <div class="relative rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
+          <span class="tape" aria-hidden="true"></span>
+          <h3 class="mb-1.5 font-display text-lg font-bold">{p.title}</h3>
+          <p class="mb-4 text-[15px] text-body-soft">{p.body}</p>
+          {p.href && <Button href={p.href} variant="white">{p.cta ?? 'Learn more'}</Button>}
+        </div>
+      ))}
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
+        <h3 class="mb-1.5 font-display text-lg font-bold">Fred Meyer Community Rewards</h3>
+        <p class="mb-4 text-[15px] text-body-soft">
+          Link your Rewards card to <b>“Horace Mann PTA”</b> and every swipe earns the PTSA money,
+          at no cost to you.
+        </p>
+        <Button href={links.fredMeyer} variant="white">Link your card</Button>
+      </div>
+      <div class="rounded-(--radius-card) border-[3px] border-ink bg-white p-6 shadow-sticker">
+        <h3 class="mb-1.5 font-display text-lg font-bold">Box Tops for Education</h3>
+        <p class="mb-4 text-[15px] text-body-soft">
+          No more clipping — scan receipts in the app. Choose <b>Horace Mann Elementary PTSA</b>
+          (referral code <b>BDLJ312V</b>); each Box Top earns 10¢.
+        </p>
+        <Button href={links.boxTops} variant="white">Get the app</Button>
+      </div>
+    </div>
+    <p class="mt-6 text-sm text-body-soft">
+      Fundraising questions or ideas: <a href={`mailto:${emails.fundraising}`} class="font-bold text-brand-dark">{emails.fundraising}</a>
+    </p>
   </section>
 </Base>
