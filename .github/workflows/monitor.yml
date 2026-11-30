@@ -1,0 +1,51 @@
+name: Watch the official site for changes
+
+# Weekly: reads the live mannptsa.org pages this site mirrors and opens (or
+# comments on) a GitHub issue when they change, so the shadow site never
+# silently falls behind. READ-ONLY toward OurSchoolPages: anonymous GETs only,
+# no sign-in, no form posts. Details: scripts/monitor-live.mjs.
+
+on:
+  schedule:
+    - cron: '23 15 * * 1' # Mondays ~7:23am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write # save refreshed snapshots so each change is reported once
+  issues: write # open / comment on the drift issue
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Compare live pages and outbound links
+        run: node scripts/monitor-live.mjs
+      - name: Report drift as an issue
+        if: hashFiles('monitor/report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create shadow-drift --color EF3E36 --description "Official site changed; update the shadow site" 2>/dev/null || true
+          open=$(gh issue list --label shadow-drift --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file monitor/report.md
+          else
+            gh issue create --title "Official site changed — update the shadow site" \
+              --label shadow-drift --body-file monitor/report.md
+          fi
+      - name: Save refreshed snapshots
+        run: |
+          git config user.name "shadow-site-monitor"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add monitor/snapshots
+          if git diff --cached --quiet; then echo "No snapshot changes."; exit 0; fi
+          git commit -m "monitor: refresh official-site snapshots"
+          git push || echo "::warning::Could not push snapshots (branch protection?) — this week's drift may be re-reported."
