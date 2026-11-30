@@ -20,8 +20,9 @@ const {
 
 // Shadow phase: SHADOW=true (set in .github/workflows/deploy.yml) keeps the
 // whole site out of search engines while it runs alongside the official site.
-const shadow = process.env.SHADOW === 'true';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// /design/ (style guide) is internal and stays out of search even after launch.
+const noindex = process.env.SHADOW === 'true' || Astro.url.pathname.startsWith(`${base}/design/`);
 ---
 
 <!doctype html>
@@ -30,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {shadow && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={`${title} · Mann PTSA`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

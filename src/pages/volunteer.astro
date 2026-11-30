@@ -12,7 +12,7 @@ const roles = [
   ['Event helper', 'An hour or two, day-of: Popcorn Popper, setup crew, Reading Helper, Class Photographer.', 'One-time'],
   ['Classroom volunteer', 'Art Docent, Art Helper, or Classroom Lead for one classroom — training provided.', 'Monthly-ish'],
   ['Event or program chair', 'Lead one thing with a VP who knows how it runs. No experience needed.', 'Seasonal'],
-  ['Board member', `${openSeats} board seats are open this year. Every office can be co-led.`, 'All year'],
+  ['Board member', openSeats > 0 ? `${openSeats} board ${openSeats === 1 ? 'seat is' : 'seats are'} open this year. Every office can be co-led.` : 'Every office can be co-led, and outgoing officers train you in.', 'All year'],
 ];
 
 // Live "Chair Positions Open" list
